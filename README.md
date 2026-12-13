@@ -11,3 +11,11 @@ A document assistant: a company uploads its documents, then asks questions and g
 - [ ] Load test, then deploy on AWS
 
 The README will be rewritten with real results as each part is finished.
+
+## Documents
+
+The test documents are 33 pages of the [GitLab handbook](https://handbook.gitlab.com/) (about 620 KB of text). The handbook pages carry a Creative Commons BY-SA 4.0 licence badge, and GitLab is the author of the text. The pages are not stored in this repository. To download them into `docs/`:
+
+```bash
+uv run fetch_docs.py
+```
