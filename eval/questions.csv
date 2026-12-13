@@ -1,0 +1,63 @@
+question,doc,section
+"I work outside the US. Do I have to keep receipts even for small purchases?",finance__expenses,3. General Guidelines
+"How much pet insurance does the company cover?",,
+"so handbook is likt github but for company documents??am i understanding it right?",company__culture__all-remote__handbook-first,Tools for building a handbook
+"why do we need a handbook when there exists company website ,about us section and everything else wht company does why create a handbook seperately when these things exist and how does one justify it being better when more labour is getting wasted?",company__culture__all-remote__handbook-first,16.Not just handbook-first… website-first is even more efficient
+"do friendships at work enhance once performance or detoriates cause like wht if people get distracted but some people also thrive at this?",company__culture__all-remote__informal-communication ,8.Valuing conversation on non-work topics
+"can you name any communitites that organize community based event supporting remote work ?",company__culture__all-remote__informal-communication ,12. Innovation communities
+"is it okay to use stickers or emojis in a workspace is it not considered unprofessional ?",company__culture__all-remote__informal-communication,21.Using emoji to convey emotion
+"how do we ensure that all races and groups and diverse team is represented and heard even in a remote setting?",company__culture__all-remote__informal-communication,28.Leadership Coffee Chat with URG Team Members
+"what is agenda ?and who is resposible to decide it?",company__culture__all-remote__live-doc-meetings,3. Agenda and sharing
+"how to answer if someone mispronounces a name?",company__culture__all-remote__meetings,3.What to do during the meeting
+"how many agendas is it preferred to keep in one meeting and whats the max ?",company__culture__all-remote__meetings,15.All meetings must have an agenda
+"one goes through so many distractions in remote work like children ,neighbourhood voices how to focus and still be productive despite of these challenges?",company__culture__all-remote__non-linear-workday,13.Q: What are the best ways to stay productive when working remotely?
+"are there any checks for risk level ??",engineering__workflow__code-review,2.Risk-based review
+"are there any methods to measure the work done or track so one can easily be on track ?",company__culture__all-remote__non-linear-workday,19.Set clear priorities: 3 tasks
+"if a colleague keeps getting praised for one successful event but is never questionsed about other gaps it this considered a bias?",company__culture__inclusion__unconscious-bias,3.Biases to Watch For in Performance & Promotion
+"is the importance of engineers reducing as more an more ai systems devlop?",company__mission,2.The world we’re building for
+"wht metric is considered competitive advantage and why?",company__mission,5.What we’re building
+"Are NQs available to US employees?"
+"so employees get any free counselling or therapy sessions ?are they free?",total-rewards__benefits__modern-health,3.Key Features
+"whats a mlp and whats its importance?",product__product-principles,5.The Minimal Lovable Product (MLP)
+"how to Enable smooth async collaboration?",company__working-groups__product-development-flow,4.Protocols and Processes
+"who is called when a issue requires end to end knowledge of the system and who are they",engineering__devops__oncall__understanding-the-basics,2.What is Tier 2 On-Call?
+"give me exact steps for pto when im on work?",people-group__time-off-and-absence__time-off-types,5.How to Enter PTO in Workday
+"if a employee wants to file a complaint for a kind of unfair treatment because of their gender ,race ,cast where and whom can they reach out to ?",people-group__anti-harassment,8.Discrimination 
+"How are cancellations going to be tracked?",finance__procurement,11.6. Cancellation
+"Which buying path applies to my purchase?",finance__procurement,13.How to start the Procurement Process
+"What happens if two Department Heads disagree on moving headcount between their teams?"
+"suggest some tools to use for documentation during live meetings?",company__culture__all-remote__meetings,17.6. Use the right tools
+"list 2 methods to do rca",engineering__workflow__root-cause-analysis,4.How to perform an RCA
+"whats the height criteria for class upgrade during a flight ?",finance__expenses,11.Class of Service
+"How do we balance ownership with leadership?",company__operating-principles__ownership-mindset,3.Judgment and accountability
+"Does my day-to-day work even matter if I'm not directly talking to customers?",company__operating-principles,4.Customer Outcomes
+"What's the nightly hotel budget and booking window?",finance__expenses,19.Hotels
+"How many days of paid sick leave does GitLab give per year?"
+"Which quality requirements are considered essential?",engineering__workflow__reviewer-values,7.Quality must haves
+"what's the deadline for rolling out the new PD-FLOW?"
+"can a engineer accept a merge request",engineering__workflow__code-review,4.Reviewer
+"How do you determine the rule type and priority range?",engineering__infrastructure-platforms__network-security,9.Quick reference: WAF Rules
+"What happens if nobody responds to a page during a Best Effort Rotation?"
+"mention some ways to define the risk-criteria.",engineering__workflow__code-review,6.Maintainer 
+"what happens if I don't have access to the Slack or Google Doc?",company__working-groups__product-development-flow,1.Attributes
+"what are advantages of coaching and when should one go for it over therapy?",total-rewards__benefits__modern-health,5.Understanding Your Options
+"im a manager ,what to do if a employee under my team takes leave longer than 6 months?",total-rewards__benefits__parental-leave-toolkit,6.General Guidelines For Managers on Resource Allocation"
+"why is take-home assessment needed is it beneficial or effective in any way?",engineering__workflow__hiring__generalist-hiring,4.Hire and level decision
+"my invoice doesnt have a po wht happens next?",finance__accounts-payable,4.Accounts Payable Processing
+"How does engineering use automation to reduce security risks?",security__corporate__support,7.Tier 4. Automation Engineering
+"why is it advised to avoid limits in a feature?",product__product-principles,15.Configuration Principles
+"who is the manager?"
+"What services does the security team provide?",security__security-operations__sirt
+,5.Services We Provide
+"whats happens for Flight cancellations?",finance__expenses,15.Cancellations, Unused Tickets and Exchanges
+"How do I evaluate candidates for generalist roles?",engineering__workflow__hiring__generalist-hiring,6.Guidance for interviewers
+"if the tracker is open to everyone at GitLab, is my name going to be attached to this if I create an issue myself?",security__product-security__data-security,5.Confidentiality
+"Is the AMA actually for feedback?or is everything already decided?",company__working-groups__product-development-flow,5.Exit Criteria 
+"what is assessment phase and when is it used?",engineering__workflow__development-processes__talent-assessment,2.Who Are We Calibrating?
+"how to communicate a quality tradeoff during a merge request?",engineering__workflow__reviewer-values,8.Collaborating from net loss to net profit
+"Why aren't regular vendor invoices eligible for manual payments if it's an emergency?",finance__accounts-payable,4.Accounts Payable Processing
+"How are we supposed to hit zero undefined MRs without slowing down our sprint?",company__working-groups__cross-functional-prioritization,4.Phased Rollout of the remaining exit criteria
+"Does 'balancing the load' actually mean fewer pages, or just more random escalations?",engineering__devops__oncall__understanding-the-basics,5.Why Do We Have Tier 2 On-Call?
+"If I take parental leave, am I going to fall behind or struggle coming back to work?",total-rewards__benefits__parental-leave-toolkit,2.Pre-Leave
+
+"what is local maximum and a global one and how to decide",company__operating-principles__ownership-mindset,3.Judgment and accountability
