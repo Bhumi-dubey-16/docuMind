@@ -16,7 +16,7 @@ question,doc,section
 "if a colleague keeps getting praised for one successful event but is never questionsed about other gaps it this considered a bias?",company__culture__inclusion__unconscious-bias,3.Biases to Watch For in Performance & Promotion
 "is the importance of engineers reducing as more an more ai systems devlop?",company__mission,2.The world we’re building for
 "wht metric is considered competitive advantage and why?",company__mission,5.What we’re building
-"Are NQs available to US employees?"
+"Are NQs available to US employees?",total-rewards__stock-options,Stock Options
 "so employees get any free counselling or therapy sessions ?are they free?",total-rewards__benefits__modern-health,3.Key Features
 "whats a mlp and whats its importance?",product__product-principles,5.The Minimal Lovable Product (MLP)
 "how to Enable smooth async collaboration?",company__working-groups__product-development-flow,4.Protocols and Processes
@@ -32,7 +32,7 @@ question,doc,section
 "How do we balance ownership with leadership?",company__operating-principles__ownership-mindset,3.Judgment and accountability
 "Does my day-to-day work even matter if I'm not directly talking to customers?",company__operating-principles,4.Customer Outcomes
 "What's the nightly hotel budget and booking window?",finance__expenses,19.Hotels
-"How many days of paid sick leave does GitLab give per year?"
+"How many days of paid sick leave does GitLab give per year?",people-group__time-off-and-absence__time-off-types,Sick Time Eligibility and Coverage
 "Which quality requirements are considered essential?",engineering__workflow__reviewer-values,7.Quality must haves
 "what's the deadline for rolling out the new PD-FLOW?"
 "can a engineer accept a merge request",engineering__workflow__code-review,4.Reviewer
@@ -47,9 +47,9 @@ question,doc,section
 "How does engineering use automation to reduce security risks?",security__corporate__support,7.Tier 4. Automation Engineering
 "why is it advised to avoid limits in a feature?",product__product-principles,15.Configuration Principles
 "who is the manager?"
-"What services does the security team provide?",security__security-operations__sirt
+"What services does the security team provide?",security__security-operations__sirt,Services We Provide
 ,5.Services We Provide
-"whats happens for Flight cancellations?",finance__expenses,15.Cancellations, Unused Tickets and Exchanges
+"whats happens for Flight cancellations?",finance__expenses,"Cancellations, Unused Tickets and Exchanges"
 "How do I evaluate candidates for generalist roles?",engineering__workflow__hiring__generalist-hiring,6.Guidance for interviewers
 "if the tracker is open to everyone at GitLab, is my name going to be attached to this if I create an issue myself?",security__product-security__data-security,5.Confidentiality
 "Is the AMA actually for feedback?or is everything already decided?",company__working-groups__product-development-flow,5.Exit Criteria 

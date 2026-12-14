@@ -16,7 +16,7 @@ are there any methods to measure the work done or track so one can easily be on 
 if a colleague keeps getting praised for one successful event but is never questionsed about other gaps it this considered a bias?,company__culture__inclusion__unconscious-bias,🔍 Biases to Watch For in Performance & Promotion,closest heading (check it)
 is the importance of engineers reducing as more an more ai systems devlop?,company__mission,The world we’re building for,fixed heading
 wht metric is considered competitive advantage and why?,company__mission,What we’re building,fixed heading
-Are NQs available to US employees?,,,no answer expected
+Are NQs available to US employees?,total-rewards__stock-options,Stock Options,exact
 so employees get any free counselling or therapy sessions ?are they free?,total-rewards__benefits__modern-health,Key Features,fixed heading
 whats a mlp and whats its importance?,product__product-principles,The Minimal Lovable Product (MLP),fixed heading
 how to Enable smooth async collaboration?,company__working-groups__product-development-flow,Protocols and Processes,fixed heading
@@ -32,7 +32,7 @@ whats the height criteria for class upgrade during a flight ?,finance__expenses,
 How do we balance ownership with leadership?,company__operating-principles__ownership-mindset,Judgment and accountability,fixed heading
 Does my day-to-day work even matter if I'm not directly talking to customers?,company__operating-principles,Customer Outcomes,fixed heading
 What's the nightly hotel budget and booking window?,finance__expenses,Hotels,fixed heading
-How many days of paid sick leave does GitLab give per year?,,,no answer expected
+How many days of paid sick leave does GitLab give per year?,people-group__time-off-and-absence__time-off-types,Sick Time Eligibility and Coverage,exact
 Which quality requirements are considered essential?,engineering__workflow__reviewer-values,Quality must haves,fixed heading
 what's the deadline for rolling out the new PD-FLOW?,,,no answer expected
 can a engineer accept a merge request,engineering__workflow__code-review,Reviewer,fixed heading
@@ -47,8 +47,8 @@ my invoice doesnt have a po wht happens next?,finance__accounts-payable,Accounts
 How does engineering use automation to reduce security risks?,security__corporate__support,Tier 4. Automation Engineering,fixed heading
 why is it advised to avoid limits in a feature?,product__product-principles,Configuration Principles,fixed heading
 who is the manager?,,,no answer expected
-What services does the security team provide?,security__security-operations__sirt,,heading not found: ''
-whats happens for Flight cancellations?,finance__expenses,15.Cancellations,heading not found: '15.Cancellations'
+What services does the security team provide?,security__security-operations__sirt,Services We Provide,exact
+whats happens for Flight cancellations?,finance__expenses,"Cancellations, Unused Tickets and Exchanges",exact
 How do I evaluate candidates for generalist roles?,engineering__workflow__hiring__generalist-hiring,Guidance for interviewers,fixed heading
 "if the tracker is open to everyone at GitLab, is my name going to be attached to this if I create an issue myself?",security__product-security__data-security,Confidentiality,fixed heading
 Is the AMA actually for feedback?or is everything already decided?,company__working-groups__product-development-flow,Exit Criteria,fixed heading

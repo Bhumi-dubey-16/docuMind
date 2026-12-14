@@ -1,39 +1,77 @@
 # DocuMind
 
-A document assistant: a company uploads its documents, then asks questions and gets answers with sources. The goal is one app that many companies can use, with each company seeing only its own data.
+Ask questions about a company's documents and get an answer that says where it came from. If the documents don't have the answer, it should say "I don't know".
 
-**Status: in progress.** DocuMind starts from the code of [GoAified](https://github.com/Bhumi-dubey-16/goaified), an HR and IT helper (RAG over policy documents, Postgres tools through MCP, an agent, and guardrails). Work planned from here:
+This project is still being built. It grew out of [GoAified](https://github.com/Bhumi-dubey-16/goaified), a smaller HR and IT helper.
 
-- [x] Measure the search on about 30 pages of the [GitLab handbook](https://handbook.gitlab.com/) and improve it (hit@5 before and after)
-- [ ] Automatic tests, streaming answers, logs of time and cost
-- [ ] Upload files and process them in the background
-- [ ] Login, and separate data for each company
-- [ ] Load test, then deploy on AWS
+## What works now
 
-The README will be rewritten with real results as each part is finished.
+- Finds the right part of 33 pages of the [GitLab handbook](https://handbook.gitlab.com/)
+- Answers from those parts and lists its sources
+- Can also look up sample employee records (leave balance, tickets)
+- Refuses obvious attempts to trick it, and hides emails and phone numbers in answers
 
-## Documents
+## How it works
 
-The test documents are 33 pages of the [GitLab handbook](https://handbook.gitlab.com/) (about 620 KB of text). The handbook pages carry a Creative Commons BY-SA 4.0 licence badge, and GitLab is the author of the text. The pages are not stored in this repository. To download them into `docs/`:
+1. Each page is cut into small pieces and stored in a database.
+2. For a question, it searches two ways: by meaning and by matching words.
+3. A second model re-reads the best 30 results and keeps the 5 most useful.
+4. A language model writes the answer using only those 5.
 
-```bash
-uv run fetch_docs.py
-```
+## Results
 
-## Search quality
+I wrote 55 questions and noted which part of the handbook answers each one. The table shows how often that part was in the top 5 results.
 
-Measured on 53 hand-written questions that each have one correct handbook section (51 scored; 7 more questions have no answer in the handbook). hit@5 means the right section is in the top 5 results.
+| Search method | Found in top 5 |
+|---|---|
+| By meaning only (where I started) | 75% |
+| By matching words only | 67% |
+| Both together | 76% |
+| By meaning, then re-read | 87% |
+| **Both, then re-read (used now)** | **89%** |
 
-| Search | hit@1 | hit@5 | MRR | Time per query |
-|---|---|---|---|---|
-| Vector only (starting point) | 27/51 | 75% | 0.622 | 33 ms |
-| Keyword only | 18/51 | 69% | 0.510 | 58 ms |
-| Hybrid (vector + keyword, RRF) | 28/51 | 76% | 0.653 | 77 ms |
-| Vector + reranker | 30/51 | 86% | 0.709 | 111 ms |
-| **Hybrid + reranker (used)** | **33/51** | **88%** | **0.751** | 191 ms |
+The re-reading step helped the most. It also makes search slower: about 150 ms instead of 20 ms.
 
-Chunk size (300, 600, 1000 characters) changed hit@5 by at most 2 questions on the first 29 questions, so it was not the bottleneck.
+## Run it
 
-Limits: the reranker gives high scores to related but unanswered questions, so a score cutoff cannot tell them apart. The language model's "I don't know" does that instead. Small question set, written by one person.
+You need Docker, [uv](https://docs.astral.sh/uv/) and a free [Groq](https://console.groq.com/) API key.
 
-Run it: `uv run python eval/compare.py`
+1. Copy `.env.example` to `.env`, then set the passwords and your key.
+2. Start the database and create the tables:
+
+   ```bash
+   docker-compose up -d
+   docker-compose exec -T db psql -U documind -v ON_ERROR_STOP=1 < sql/schema.sql
+   docker-compose exec -T db psql -U documind -v ON_ERROR_STOP=1 < sql/seed.sql
+   docker-compose exec -T db sh -c 'psql -U documind -v ON_ERROR_STOP=1 -v pw="$READONLY_PASSWORD"' < sql/readonly.sql
+   ```
+
+3. Download the handbook pages and load them:
+
+   ```bash
+   uv run fetch_docs.py
+   uv run ingest.py
+   ```
+
+4. Start the app, then open http://127.0.0.1:8000/docs
+
+   ```bash
+   uv run uvicorn main:app
+   ```
+
+To measure the search again: `uv run python eval/compare.py`
+
+## What it can't do yet
+
+- It sometimes guesses when a question is vague ("who is the manager?").
+- There is no login, and you can't upload your own files.
+- It isn't online yet.
+- The 55 questions were written by one person, so treat the numbers as a guide.
+
+## Next
+
+Tests, file upload, logins with separate data for each company, and putting it online.
+
+## Credit
+
+The handbook text is written by GitLab and its pages carry a CC BY-SA 4.0 licence badge. The text is downloaded by the script and is not stored in this repository.

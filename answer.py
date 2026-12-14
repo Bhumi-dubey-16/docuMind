@@ -19,7 +19,7 @@ Reply in JSON like this:
 {"answered": true, "answer": "your answer", "citations": [1]}
 In citations, put the numbers of the sources you used.
 If the sources do not contain the answer, set answered to false, answer to "I don't know" and citations to []."""
-CUTOFF = 0.02
+CUTOFF = 0.0
 def answer(question):
     rows = search(question)
     dont_know = {"answer": "I don't know", "sources": []}
