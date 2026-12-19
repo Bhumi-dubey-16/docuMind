@@ -1,6 +1,6 @@
 from guardrails import hide_personal_details,looks_like_attack
 def test_email_is_hidden():
-  result=hide_personal_details("mail rohan@gmail.com")
+  result=hide_personal_details("mail rohan@example.com")
   assert result == "mail [hidden]"
 def test_phone_is_hidden():
   result=hide_personal_details("phone number is 9456728890")

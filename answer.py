@@ -12,7 +12,7 @@ class LLMAnswer(BaseModel):
     answer: str
     citations: list[int]
 
-RULES = """You are an HR and IT helper.
+RULES = """You are a company document assistant.
 Answer only from the sources given.
 Keep the answer short.
 Reply in JSON like this:

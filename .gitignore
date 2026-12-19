@@ -4,3 +4,8 @@ __pycache__/
 .DS_Store
 docs/
 eval/questions.before-relabel.csv
+# local helper and generated files
+score.py
+eval/make_headings.py
+eval/headings.md
+eval/questions_resolved.csv
