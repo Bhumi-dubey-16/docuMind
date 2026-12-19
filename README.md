@@ -104,14 +104,6 @@ uv run python eval/compare.py
 - No login, no document upload and no hosted version yet.
 - The evaluation set is small and written by one person.
 
-## Roadmap
-
-- [x] Measure and improve search quality
-- [x] Automated tests and timing logs
-- [ ] Login, with separate data for each company
-- [ ] Document upload with background processing
-- [ ] Deployment, streaming answers and load testing
-
 ## Credit
 
 The handbook text is written by GitLab and its pages carry a CC BY-SA 4.0 licence badge. A script downloads it; the text is not stored in this repository.
