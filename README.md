@@ -1,42 +1,69 @@
 # DocuMind
 
-Ask questions about a company's documents and get an answer that says where it came from. If the documents don't have the answer, it should say "I don't know".
+[![tests](https://github.com/Bhumi-dubey-16/docuMind/actions/workflows/tests.yml/badge.svg)](https://github.com/Bhumi-dubey-16/docuMind/actions/workflows/tests.yml)
 
-This project is still being built. It grew out of [GoAified](https://github.com/Bhumi-dubey-16/goaified), a smaller HR and IT helper.
+A question-answering assistant for company documents. It searches the documents, answers from what it finds, names its sources, and is instructed to say "I don't know" when they don't hold the answer.
 
-## What works now
+The current test set is 33 pages of the [GitLab handbook](https://handbook.gitlab.com/). DocuMind grew out of [GoAified](https://github.com/Bhumi-dubey-16/goaified), a smaller HR and IT helper, and is under active development.
 
-- Finds the right part of 33 pages of the [GitLab handbook](https://handbook.gitlab.com/)
-- Answers from those parts and lists its sources
-- Can also look up sample employee records (leave balance, tickets)
-- Refuses obvious attempts to trick it, and hides emails and phone numbers in answers
+## Features
+
+- **Two-way search:** by meaning and by matching words, followed by a second model that re-ranks the results
+- **Answers with sources** drawn from the retrieved text
+- **Record lookup:** leave balances and support tickets from a sample database, through read-only access
+- **Safety checks:** refuses obvious prompt-injection attempts and off-topic questions, and hides emails, phone numbers and ID numbers in answers
+- **Automated tests** that run on every push, with the AI replaced by fakes
 
 ## How it works
 
-1. Each page is cut into small pieces and stored in a database.
-2. For a question, it searches two ways: by meaning and by matching words.
-3. A second model re-reads the best 30 results and keeps the 5 most useful.
-4. A language model writes the answer using only those 5.
+```mermaid
+flowchart LR
+    Q[Question] --> G{Safety check}
+    G -- attack or off topic --> R[Refusal]
+    G -- ok --> A[Agent]
+    A --> S[Document search]
+    A --> D[Employee records]
+    S --> A
+    D --> A
+    A --> H[Hide personal details]
+    H --> O[Answer]
+```
 
-## Results
+Document search works in three steps:
 
-I wrote 55 questions and noted which part of the handbook answers each one. The table shows how often that part was in the top 5 results.
+1. Retrieve candidates by meaning (vector search) and by keywords (Postgres full-text search).
+2. Merge the two ranked lists with reciprocal rank fusion.
+3. Re-rank the best 30 with a cross-encoder and keep the top 5.
 
-| Search method | Found in top 5 |
-|---|---|
-| By meaning only (where I started) | 75% |
-| By matching words only | 67% |
-| Both together | 76% |
-| By meaning, then re-read | 87% |
-| **Both, then re-read (used now)** | **89%** |
+## Search quality
 
-The re-reading step helped the most. It also makes search slower: about 150 ms instead of 20 ms.
+Measured on 55 hand-written questions, each answered by one handbook section.
 
-## Run it
+| Method | Top result correct | Correct in top 5 | MRR | Time per query |
+|---|---|---|---|---|
+| Vector (starting point) | 28 / 55 | 75% | 0.611 | 19 ms |
+| Keyword | 19 / 55 | 67% | 0.503 | 58 ms |
+| Hybrid | 30 / 55 | 76% | 0.650 | 69 ms |
+| Vector + re-ranking | 32 / 55 | 87% | 0.712 | 90 ms |
+| **Hybrid + re-ranking (used)** | **35 / 55** | **89%** | **0.751** | 154 ms |
 
-You need Docker, [uv](https://docs.astral.sh/uv/) and a free [Groq](https://console.groq.com/) API key.
+MRR (mean reciprocal rank) scores how high the correct section appears; 1.0 means always first.
 
-1. Copy `.env.example` to `.env`, then set the passwords and your key.
+Findings:
+
+- Re-ranking gave most of the gain, at the cost of slower searches.
+- Changing the chunk size (300 to 1000 characters) made little difference.
+- A score threshold could not separate answerable from unanswerable questions, so the language model decides when to say "I don't know".
+
+## Tech stack
+
+Python, FastAPI, PostgreSQL with pgvector, Sentence Transformers, LangGraph, Model Context Protocol (MCP), Groq, Docker, pytest, GitHub Actions.
+
+## Getting started
+
+Requirements: Docker, [uv](https://docs.astral.sh/uv/) and a [Groq](https://console.groq.com/) API key.
+
+1. Copy `.env.example` to `.env`, then set the passwords and API key.
 2. Start the database and create the tables:
 
    ```bash
@@ -46,32 +73,45 @@ You need Docker, [uv](https://docs.astral.sh/uv/) and a free [Groq](https://cons
    docker-compose exec -T db sh -c 'psql -U documind -v ON_ERROR_STOP=1 -v pw="$READONLY_PASSWORD"' < sql/readonly.sql
    ```
 
-3. Download the handbook pages and load them:
+3. Download and index the handbook pages:
 
    ```bash
    uv run fetch_docs.py
    uv run ingest.py
    ```
 
-4. Start the app, then open http://127.0.0.1:8000/docs
+4. Start the API and open http://127.0.0.1:8000/docs
 
    ```bash
    uv run uvicorn main:app
    ```
 
-To measure the search again: `uv run python eval/compare.py`
+Run the tests (no database or API key needed):
 
-## What it can't do yet
+```bash
+uv run --with pytest python -m pytest -q
+```
 
-- It sometimes guesses when a question is vague ("who is the manager?").
-- There is no login, and you can't upload your own files.
-- It isn't online yet.
-- The 55 questions were written by one person, so treat the numbers as a guide.
+Measure search quality again:
 
-## Next
+```bash
+uv run python eval/compare.py
+```
 
-Tests, file upload, logins with separate data for each company, and putting it online.
+## Limitations
+
+- Vague questions can get a guessed answer (for example, "who is the manager?").
+- No login, no document upload and no hosted version yet.
+- The evaluation set is small and written by one person.
+
+## Roadmap
+
+- [x] Measure and improve search quality
+- [x] Automated tests and timing logs
+- [ ] Login, with separate data for each company
+- [ ] Document upload with background processing
+- [ ] Deployment, streaming answers and load testing
 
 ## Credit
 
-The handbook text is written by GitLab and its pages carry a CC BY-SA 4.0 licence badge. The text is downloaded by the script and is not stored in this repository.
+The handbook text is written by GitLab and its pages carry a CC BY-SA 4.0 licence badge. A script downloads it; the text is not stored in this repository.
