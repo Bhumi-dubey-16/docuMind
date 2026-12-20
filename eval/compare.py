@@ -23,7 +23,7 @@ def score(strategy, conn, questions):
     ranks, times = [], []
     for q in questions:
         start = time.time()
-        rows = strategy(conn, q["question"])
+        rows = strategy(conn, q["question"], 1)  # company 1 holds the handbook
         times.append((time.time() - start) * 1000)
         ranks.append(next((i + 1 for i, r in enumerate(rows) if (r[1], r[2]) == (q["doc"], q["section"])), None))
     n = len(ranks)

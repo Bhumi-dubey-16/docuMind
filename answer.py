@@ -20,8 +20,8 @@ Reply in JSON like this:
 In citations, put the numbers of the sources you used.
 If the sources do not contain the answer, set answered to false, answer to "I don't know" and citations to []."""
 CUTOFF = 0.0
-def answer(question):
-    rows = search(question)
+def answer(question, company_id):
+    rows = search(question, company_id)
     dont_know = {"answer": "I don't know", "sources": []}
 
     if rows[0][4] < CUTOFF:
@@ -55,4 +55,4 @@ def answer(question):
     return {"answer": result.answer, "sources": used}
 
 if __name__ == "__main__":
-    print(answer("how many sick leaves do i get ?"))
+    print(answer("how many sick leaves do i get ?", 1))

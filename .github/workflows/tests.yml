@@ -9,5 +9,5 @@ jobs:
         with:
           python-version: "3.14"
       
-      - run: pip install pytest fastapi httpx groq pydantic python-dotenv
+      - run: pip install pytest fastapi httpx groq pydantic python-dotenv pyjwt bcrypt "psycopg[binary]"
       - run: python -m pytest -q

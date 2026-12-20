@@ -8,6 +8,7 @@ The current test set is 33 pages of the [GitLab handbook](https://handbook.gitla
 
 ## Features
 
+- **Login:** passwords stored as bcrypt hashes, and `/ask` needs a signed token
 - **Two-way search:** by meaning and by matching words, followed by a second model that re-ranks the results
 - **Answers with sources** drawn from the retrieved text
 - **Record lookup:** leave balances and support tickets from a sample database, through read-only access
@@ -63,7 +64,7 @@ Python, FastAPI, PostgreSQL with pgvector, Sentence Transformers, LangGraph, Mod
 
 Requirements: Docker, [uv](https://docs.astral.sh/uv/) and a [Groq](https://console.groq.com/) API key.
 
-1. Copy `.env.example` to `.env`, then set the passwords and API key.
+1. Copy `.env.example` to `.env`, then set the passwords, the API key and `JWT_SECRET`.
 2. Start the database and create the tables:
 
    ```bash
@@ -78,6 +79,7 @@ Requirements: Docker, [uv](https://docs.astral.sh/uv/) and a [Groq](https://cons
    ```bash
    uv run fetch_docs.py
    uv run ingest.py
+   uv run ingest.py sample_docs/acme "Acme Corp"   # a second company, to check the two stay apart
    ```
 
 4. Start the API and open http://127.0.0.1:8000/docs
@@ -85,6 +87,12 @@ Requirements: Docker, [uv](https://docs.astral.sh/uv/) and a [Groq](https://cons
    ```bash
    uv run uvicorn main:app
    ```
+
+Sign up with `POST /signup`, then press **Authorize** on the docs page and paste the token. To add a user to the sample company:
+
+```bash
+uv run add_user.py GitLab you@example.com
+```
 
 Run the tests (no database or API key needed):
 
@@ -101,7 +109,9 @@ uv run python eval/compare.py
 ## Limitations
 
 - Vague questions can get a guessed answer (for example, "who is the manager?").
-- No login, no document upload and no hosted version yet.
+- Company data is not separated in search yet: any logged-in user can read the sample documents.
+- No limit on repeated login attempts.
+- No document upload and no hosted version yet.
 - The evaluation set is small and written by one person.
 
 ## Credit

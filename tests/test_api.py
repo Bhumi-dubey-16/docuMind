@@ -8,7 +8,7 @@ client = TestClient(app)
 
 def test_ask_gives_answer(monkeypatch):
     monkeypatch.setattr(guardrails, "ai_check", lambda text: "ok")
-    monkeypatch.setattr(guardrails, "run_agent", lambda question: "Fake answer")
+    monkeypatch.setattr(guardrails, "run_agent", lambda question, company_id: "Fake answer")
 
     response = client.post("/ask", json={"question": "How do I enter PTO?"})
 
@@ -22,7 +22,7 @@ def test_off_topic_is_refused(monkeypatch):
     assert response.json() == {"answer": guardrails.REFUSE_OFF_TOPIC}
 def test_hiding_number(monkeypatch):
     monkeypatch.setattr(guardrails, "ai_check", lambda text:"ok")
-    monkeypatch.setattr(guardrails, "run_agent", lambda question: "call 7896783846")
+    monkeypatch.setattr(guardrails, "run_agent", lambda question, company_id: "call 7896783846")
     
 
     response = client.post("/ask", json={"question": "call 7896783846 "})
